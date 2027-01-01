@@ -205,10 +205,10 @@ A standalone single-file dark-mode web dashboard (`web-dashboard/index.html`) is
 > Place your photos and screenshots inside the `images/` folder and make sure the filenames match below.
 
 ### Hardware Setup (LPC2129 + HC-05 + 4-Channel Relay)
-![Hardware Setup](images/hardware_setup.jpg)
+![Hardware Setup](testing2.png)
 
 ### Proteus Simulation Schematic
-![Proteus Schematic](images/proteus_schematic.png)
+![Proteus Schematic](Screenshot 2027-01-01 194841.png)
 
 ### Android App & Bluetooth Terminal Output
 
