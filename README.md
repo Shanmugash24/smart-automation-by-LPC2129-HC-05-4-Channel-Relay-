@@ -222,7 +222,3 @@ A standalone single-file dark-mode web dashboard (`web-dashboard/index.html`) is
 * **`ERR Connect to the HC-05 first` in Android Emulator:** The Android Emulator does not support physical Bluetooth hardware. Install the APK on a real Android phone for Bluetooth Mode, or switch to **Rust API Mode** and use `http://10.0.2.2:3000` to reach your PC's `localhost:3000`.
 * **Relays work in reverse (ON when they should be OFF):** Most 4-channel relay modules are **Active-LOW** (`IOCLR0` = ON, `IOSET0` = OFF), whereas Proteus LEDs connected to GND are **Active-HIGH** (`IOSET0` = ON, `IOCLR0` = OFF). Adjust your `toggle_relay()` function accordingly.
 * **Android App cannot reach Rust API over Wi-Fi:** Ensure both your phone and PC are on the same Wi-Fi network, use your PC's local IP (e.g., `http://192.168.1.10:3000`), and allow port `3000` through your firewall.
-
-## 12. License
-
-This project is open-source and licensed under the [MIT License](LICENSE).
