@@ -208,7 +208,7 @@ A standalone single-file dark-mode web dashboard (`web-dashboard/index.html`) is
 ![Hardware Setup](testing2.png)
 
 ### Proteus Simulation Schematic
-![Proteus Schematic](Screenshot 2027-01-01 194841.png)
+![Proteus Schematic](proteus_ciruit.png)
 
 ### Android App & Bluetooth Terminal Output
 
