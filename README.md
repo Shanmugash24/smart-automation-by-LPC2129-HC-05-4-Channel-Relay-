@@ -215,6 +215,10 @@ A standalone single-file dark-mode web dashboard (`web-dashboard/index.html`) is
 | Smart Home Relay App | Bluetooth Terminal Output |
 | :---: | :---: |
 | ![Android App](app_photo.png) | ![Terminal Output](terminal_photo.png) |
+ | 📱 **Download Android App:**|  [SmartHomeRelay APK (Latest Release)](app/apk/debug/app-debug.apk)
+
+
+
 
 ## 11. Troubleshooting
 
@@ -224,4 +228,4 @@ A standalone single-file dark-mode web dashboard (`web-dashboard/index.html`) is
 * **Android App cannot reach Rust API over Wi-Fi:** Ensure both your phone and PC are on the same Wi-Fi network, use your PC's local IP (e.g., `http://192.168.1.10:3000`), and allow port `3000` through your firewall.
 
 
-  📱 **Download Android App:** [SmartHomeRelay APK (Latest Release)](app/apk/debug/app-debug.apk)
+
