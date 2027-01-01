@@ -1,0 +1,78 @@
+#include <lpc21xx.h>
+
+// Relay Pins on Port 0 (P0.17 to P0.20)
+#define RELAY1 (1 << 17)  // A - Light
+#define RELAY2 (1 << 18)  // B - Light 1
+#define RELAY3 (1 << 19)  // C - Fan 1
+#define RELAY4 (1 << 20)  // 4 or D - TV
+
+void uart0_init(void) {
+    PINSEL0 |= 0x00000005;  // P0.0 = TXD0, P0.1 = RXD0
+    U0LCR = 0x83;           // 8-bit, 1 stop, no parity, DLAB = 1
+    U0DLL = 97;             // 9600 baud @ 15 MHz PCLK (60MHz CCLK / 4)
+    U0DLM = 0;
+    U0LCR = 0x03;           // DLAB = 0
+}
+
+unsigned char uart0_rx(void) {
+    while (!(U0LSR & 0x01));
+    return U0RBR;
+}
+
+void uart0_tx(unsigned char ch) {
+    while (!(U0LSR & 0x20));
+    U0THR = ch;
+}
+
+void uart0_str(const char *s) {
+    while (*s) {
+        uart0_tx(*s++);
+    }
+}
+
+void toggle_relay(unsigned int pin, const char *name) {
+    // Active-LOW relay: 0 = ON, 1 = OFF
+    if (IOPIN0 & pin) {
+        IOCLR0 = pin;       // Turn ON
+        uart0_str(name);
+        uart0_str(" ON\r\n");
+    } else {
+        IOSET0 = pin;       // Turn OFF
+        uart0_str(name);
+        uart0_str(" OFF\r\n");
+    }
+}
+
+int main(void) {
+    unsigned char cmd;
+
+    uart0_init();
+
+    // Configure P0.17 - P0.20 as Output & turn all Relays OFF initially
+    IODIR0 |= (RELAY1 | RELAY2 | RELAY3 | RELAY4);
+    IOSET0  = (RELAY1 | RELAY2 | RELAY3 | RELAY4);
+
+    uart0_str("Smart Home Ready\r\n");
+
+    while (1) {
+        cmd = uart0_rx();
+
+        switch (cmd) {
+            case 'A': case 'a':
+                toggle_relay(RELAY1, "Light");
+                break;
+            case 'B': case 'b':
+                toggle_relay(RELAY2, "Light 1");
+                break;
+            case 'C': case 'c':
+                toggle_relay(RELAY3, "Fan 1");
+                break;
+            case 'D': case 'd': case '4':
+                toggle_relay(RELAY4, "TV");
+                break;
+            default:
+                uart0_str("Invalid Cmd\r\n");
+                break;
+        }
+    }
+}
