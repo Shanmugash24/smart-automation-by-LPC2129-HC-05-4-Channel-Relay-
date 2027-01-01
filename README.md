@@ -214,7 +214,7 @@ A standalone single-file dark-mode web dashboard (`web-dashboard/index.html`) is
 
 | Smart Home Relay App | Bluetooth Terminal Output |
 | :---: | :---: |
-| ![Android App](images/android_app.png) | ![Terminal Output](images/terminal_output.png) |
+| ![Android App](app_photo.png) | ![Terminal Output](terminal_photo.png) |
 
 ## 11. Troubleshooting
 
